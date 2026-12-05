@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yuan Gotengco • Personal & Future Pilot Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HERO HEADER (#home) -->
+  <header class="hero-header" id="home">
+    <div class="hero-container">
+      <div class="hero-badge-row">
+        <span class="hero-tag">GRADE 11 TECH-PRO-ICT • TERM 2 WEB PORTFOLIO</span>
+        <span id="live-greeting" class="greet-badge">Welcome!</span>
+      </div>
+      <h1>YUAN GOTENGCO</h1>
+      <p class="hero-subtitle">Altar Server (Sakristan) • Future Pilot • Basketball & Online Gaming</p>
+      
+      </div>
+    </div>
+  </header>
+
+  <!-- STICKY NAVIGATION BAR -->
+  <nav class="main-navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#home">Home</a>
+      <a href="#about">Profile</a>
+      <a href="#family">Family</a>
+      <a href="#friends">Squad</a>
+      <a href="#circle">SHS Circle</a>
+      <a href="#hobbies">Hobbies</a>
+      <a href="#dream">Pilot Goal</a>
+      <a href="#games-quiz">Games & Flight Quiz</a>
+      <a href="#term2">Term 2</a>
+      <a href="#guestbook">Q&A & Notes</a>
+      <button type="button" class="mode-switch-btn" onclick="togglePageTheme()">🌓 Dark / Light</button>
+    </div>
+  </nav>
+
+  <!-- FULL-SCREEN WORKSPACE (Left Main Content + Right Sidebar) -->
+  <main class="page-layout">
+
+    <!-- LEFT MAIN CONTENT COLUMN -->
+    <div class="main-stream">
+
+      <!-- 1. PROFILE -->
+      <section class="panel-card" id="about">
+        <div class="panel-top">
+          <h2>About Yuan Gotengco</h2>
+          <span class="pill-tag">Profile</span>
+        </div>
+        <div class="photo-stage">
+          <img src="me.jpg" alt="Yuan Gotengco — Main Banner" onclick="openLightbox(this.src, this.alt)" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="missing-img">[Add me.jpg]</div>
+        </div>
+        <div class="fact-grid">
+          <div><strong>Full Name:</strong> Yuan Gotengco</div>
+          <div><strong>Role:</strong> Sakristan (Altar Server)</div>
+          <div><strong>Hobbies:</strong> Basketball & Online Games</div>
+          <div><strong>Dream Career:</strong> Pilot</div>
+        </div>
+        <p>Hi! I'm <strong>Yuan Gotengco</strong>. Serving as a <strong>sakristan</strong> teaches me reverence, calmness, and responsibility, while playing <strong>basketball</strong> and <strong>online games</strong> keeps my energy and teamwork sharp. My dream is to soar above the clouds and become a <strong>Pilot</strong>.</p>
+        <button type="button" class="primary-btn" onclick="nextYuanFact()">✈️ Show Another Fact</button>
+        <p id="yuan-fact-display" class="fact-callout"></p>
+      </section>
+
+      <!-- 2. FAMILY (3-SLIDE CAROUSEL) -->
+      <section class="panel-card" id="family">
+        <div class="panel-top">
+          <h2>My Family</h2>
+          <span class="pill-tag">3-Slide Carousel</span>
+        </div>
+        <p>My family supports me every step of the way—whether I am serving at the altar as a sakristan, playing basketball with friends, or chasing my dream of becoming a pilot.</p>
+
+        <div class="slider-frame" id="family-slider">
+          <div class="slide-unit">
+            <span class="slide-badge">1 / 2</span>
+            <img src="family.jpg" alt="Yuan's Family — Foundation of Faith & Values" onclick="openLightbox(this.src, this.alt)" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="missing-img">[Add family.jpg]</div>
+            <div class="slide-label">Family — Foundation of Faith & Values</div>
+          </div>
+
+          <div class="slide-unit">
+            <span class="slide-badge">2 / 2</span>
+            <img src="family2.jpg" alt="Yuan's Family — Daily Encouragement & Strength" onclick="openLightbox(this.src, this.alt)" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="missing-img">[Add family2.jpg]</div>
+            <div class="slide-label">Daily Encouragement — Grounded & Supported</div>
+          </div>
+
+          
+
+          <button type="button" class="slider-arrow left-arrow" onclick="moveFamilySlide(-1)" aria-label="Previous Family Photo">&#10094;</button>
+          <button type="button" class="slider-arrow right-arrow" onclick="moveFamilySlide(1)" aria-label="Next Family Photo">&#10095;</button>
+        </div>
+
+        <div class="slider-indicators" id="family-indicators">
+          <button type="button" class="ind-dot active" onclick="setFamilySlide(0)"></button>
+          <button type="button" class="ind-dot" onclick="setFamilySlide(1)"></button>
+          
+        </div>
+
+        <div class="value-cards">
+          <div class="flip-item" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <strong>🕯️ Reverence</strong>
+                <small>Click to flip</small>
+              </div>
+              <div class="flip-back">
+                <p>Staying mindful, respectful, and composed during altar service and everyday life.</p>
+              </div>
+            </div>
+          </div>
+          <div class="flip-item" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <strong>🎯 Focus</strong>
+                <small>Click to flip</small>
+              </div>
+              <div class="flip-back">
+                <p>Keeping a steady mind on the court, in matches, and on future flight training.</p>
+              </div>
+            </div>
+          </div>
+          <div class="flip-item" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <strong>❤️ Home Support</strong>
+                <small>Click to flip</small>
+              </div>
+              <div class="flip-back">
+                <p>Family pushes me to stay humble and work toward bigger goals.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. FRIENDS -->
+      <section class="panel-card" id="friends">
+        <div class="panel-top">
+          <h2>My Friends</h2>
+          <span class="pill-tag">Solid Crew</span>
+        </div>
+        <div class="photo-stage">
+          <img src="friends.jpg" alt="Yuan Gotengco's Close Friends" onclick="openLightbox(this.src, this.alt)" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="missing-img">[Add friends.jpg]</div>
+        </div>
+        <p>From casual basketball games to squad sessions in online games, my friends make every hangout fun, competitive, and memorable.</p>
+      </section>
+
+      <!-- 4. SHS CIRCLE -->
+      <section class="panel-card" id="circle">
+        <div class="panel-top">
+          <h2>Classmates & School Circle</h2>
+          <span class="pill-tag">School Life</span>
+        </div>
+        <div class="photo-stage">
+          <img src="circle.jpg" alt="Yuan Gotengco's School Circle" onclick="openLightbox(this.src, this.alt)" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="missing-img">[Add circle.jpg]</div>
+        </div>
+        <p>Balancing school tasks, sakristan duties, and time with classmates keeps my routine structured and rewarding.</p>
+      </section>
+
+      <!-- 5. HOBBIES (3-SLIDE CAROUSEL) -->
+      <section class="panel-card" id="hobbies">
+        <div class="panel-top">
+          <h2>Hobbies: Basketball & Online Games</h2>
+          <span class="pill-tag">3-Slide Carousel</span>
+        </div>
+
+        <div class="slider-frame" id="hobby-slider">
+          <div class="slide-unit">
+            <span class="slide-badge">1 / 3</span>
+            <img src="hobbies.jpg" alt="Basketball — Court Energy & Teamwork" onclick="openLightbox(this.src, this.alt)" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="missing-img">[Add hobbies.jpg]</div>
+            <div class="slide-label">Basketball — Court Energy & Teamwork</div>
+          </div>
+
+          <div class="slide-unit">
+            <span class="slide-badge">2 / 3</span>
+            <img src="hobbies2.jpg" alt="Playing Online Games — Strategy & Quick Calls" onclick="openLightbox(this.src, this.alt)" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="missing-img">[Add hobbies2.jpg]</div>
+            <div class="slide-label">Playing Online Games — Strategy & Quick Calls</div>
+          </div>
+
+          <div class="slide-unit">
+            <span class="slide-badge">3 / 3</span>
+            <img src="hobbies3.jpg" alt="Balanced Routine — Active Play & Calm Focus" onclick="openLightbox(this.src, this.alt)" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="missing-img">[Add hobbies3.jpg]</div>
+            <div class="slide-label">Balanced Routine — Active Play & Calm Focus</div>
+          </div>
+
+          <button type="button" class="slider-arrow left-arrow" onclick="moveHobbySlide(-1)" aria-label="Previous Hobby Photo">&#10094;</button>
+          <button type="button" class="slider-arrow right-arrow" onclick="moveHobbySlide(1)" aria-label="Next Hobby Photo">&#10095;</button>
+        </div>
+
+        <div class="slider-indicators" id="hobby-indicators">
+          <button type="button" class="ind-dot active" onclick="setHobbySlide(0)"></button>
+          <button type="button" class="ind-dot" onclick="setHobbySlide(1)"></button>
+          <button type="button" class="ind-dot" onclick="setHobbySlide(2)"></button>
+        </div>
+
+        <div class="badge-strip">
+          <span class="hobby-chip">🏀 Basketball</span>
+          <span class="hobby-chip">🎮 Online Games</span>
+          <span class="hobby-chip">⛪ Sakristan Discipline</span>
+        </div>
+        <p>Playing <strong>basketball</strong> builds stamina and court awareness, while <strong>playing online games</strong> trains fast thinking and communication.</p>
+      </section>
+
+      <!-- 6. DREAM: BECOMING A PILOT -->
+      <section class="panel-card" id="dream">
+        <div class="panel-top">
+          <h2>Dream: Becoming a Pilot</h2>
+          <span class="pill-tag">Skyward Goal</span>
+        </div>
+        <div class="photo-stage">
+          <img src="dreams.jpg" alt="Yuan Gotengco's Dream — Becoming a Pilot" onclick="openLightbox(this.src, this.alt)" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="missing-img">[Add dreams.jpg]</div>
+        </div>
+        <p>My goal is to become a <strong>Pilot</strong>. Flying demands precision, steady nerves, clear checklists, and strong discipline—qualities I practice every day as a sakristan and teammate.</p>
+      </section>
+
+      <!-- 7. ONLINE GAMES & PILOT / AVIATION QUIZ -->
+      <section class="panel-card" id="games-quiz">
+        <div class="panel-top">
+          <h2>Gaming Focus & Pilot Readiness Quiz</h2>
+          <span class="pill-tag">Interactive Quiz</span>
+        </div>
+        <p>In both <strong>online games</strong> and aviation, staying calm under pressure, reading situations clearly, and following exact steps make all the difference.</p>
+
+        <div class="quiz-panel">
+          <div class="quiz-head">
+            <h3>✈️ Pilot & Aviation Basics Quiz</h3>
+            <span id="flight-score-pill" class="score-badge">Score: 0 / 5</span>
+          </div>
+          <p class="quiz-subtext">Test your knowledge of flight basics, pilot habits, and sky navigation!</p>
+          <div id="flight-question" class="quiz-prompt"></div>
+          <div id="flight-choices" class="quiz-options"></div>
+          <p id="flight-feedback" class="quiz-result"></p>
+          <div class="quiz-footer-btns">
+            <button type="button" id="flight-next-btn" class="primary-btn" onclick="nextFlightQuestion()">Next Question</button>
+            <button type="button" class="muted-btn" onclick="restartFlightQuiz()">Restart Quiz</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. TERM 2 LESSONS -->
+      <section class="panel-card" id="term2">
+        <div class="panel-top">
+          <h2>Term 2 Web Development Takeaways</h2>
+          <span class="pill-tag">Reflection</span>
+        </div>
+        <ul class="takeaway-list">
+          <li><strong>HTML:</strong> Structuring clean sections, navigation links, forms, and image blocks.</li>
+          <li><strong>CSS:</strong> Styling custom color themes, responsive two-column layouts, carousels, and modals.</li>
+          <li><strong>JavaScript:</strong> Adding interactive quizzes, image lightboxes, countdown timers, and guestbook entries.</li>
+        </ul>
+      </section>
+
+      <!-- 9. Q&A & GUESTBOOK -->
+      <section class="panel-card" id="guestbook">
+        <div class="panel-top">
+          <h2>Q&A & Visitor Guestbook</h2>
+          <span class="pill-tag">Interactive</span>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">How does being a sakristan shape your everyday life?</button>
+          <div class="accordion-body">It helps me stay calm, punctual, respectful, and responsible in everything I do.</div>
+        </div>
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">Why do you want to become a pilot?</button>
+          <div class="accordion-body">I love the idea of flying, exploring new places, and taking responsibility at high altitudes with focus and pride.</div>
+        </div>
+
+        <form class="guest-form" onsubmit="postGuestMessage(event)">
+          <h4>Sign Yuan's Guestbook</h4>
+          <input type="text" id="visitor-name" placeholder="Your name" required />
+          <input type="text" id="visitor-note" placeholder="Leave a message for Yuan..." required />
+          <button type="submit" class="primary-btn">Post Message</button>
+        </form>
+        <ul id="guest-feed" class="guest-feed"></ul>
+      </section>
+
+    </div>
+
+    <!-- RIGHT SIDEBAR COLUMN -->
+    <aside class="right-sidebar">
+      <div class="panel-card profile-widget">
+        <div class="profile-box">
+          <img src="avatar.jpg" alt="Yuan Gotengco — Profile Photo" onclick="openLightbox(this.src, this.alt)" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="missing-img">[avatar.jpg]</div>
+        </div>
+        <h2>Yuan Gotengco</h2>
+        <p class="profile-meta">Sakristan • Future Pilot</p>
+        <p class="profile-bio">Altar server, basketball & online gaming enthusiast, working toward earning my pilot wings.</p>
+        <button type="button" class="primary-btn block-btn" onclick="greetVisitor()">✈️ Say Hi to Yuan</button>
+      </div>
+
+      <div class="panel-card">
+        <h3>Crimson & Rose Swatches</h3>
+        <p class="muted-note">Switch red & rose shade:</p>
+        <div class="palette-row">
+          <button type="button" class="palette-btn" style="background:#dc2626;" onclick="setThemeAccent('#dc2626','#881337','#fb7185')" title="Crimson Red & Rose"></button>
+          <button type="button" class="palette-btn" style="background:#e11d48;" onclick="setThemeAccent('#e11d48','#831843','#fda4af')" title="Ruby Rose & Blush"></button>
+          <button type="button" class="palette-btn" style="background:#b91c1c;" onclick="setThemeAccent('#b91c1c','#7f1d1d','#f87171')" title="Deep Cardinal & Coral"></button>
+          <button type="button" class="palette-btn" style="background:#9f1239;" onclick="setThemeAccent('#9f1239','#4c0519','#f43f5e')" title="Maroon & Bright Rose"></button>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h3>Snapshot Gallery (Click to Zoom)</h3>
+        <div class="snapshot-list">
+          <div class="snapshot-box">
+            <img src="memory1.jpg" alt="Snapshot 1 — Altar Service & Squad Moments" onclick="openLightbox(this.src, this.alt)" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <span>[memory1.jpg]</span>
+          </div>
+          <div class="snapshot-box">
+            <img src="memory2.jpg" alt="Snapshot 2 — Basketball & Gaming Sessions" onclick="openLightbox(this.src, this.alt)" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <span>[memory2.jpg]</span>
+          </div>
+          <div class="snapshot-box">
+            <img src="memory3.jpg" alt="Snapshot 3 — Aiming for the Skies" onclick="openLightbox(this.src, this.alt)" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <span>[memory3.jpg]</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h3>Section Index</h3>
+        <ul class="index-links">
+          <li><a href="#about">→ Who Is Yuan?</a></li>
+          <li><a href="#family">→ Family Gallery</a></li>
+          <li><a href="#hobbies">→ Basketball & Online Games</a></li>
+          <li><a href="#dream">→ Pilot Dream</a></li>
+          <li><a href="#games-quiz">→ Pilot Quiz Game</a></li>
+          <li><a href="#guestbook">→ Q&A & Guestbook</a></li>
+        </ul>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- LIGHTBOX MODAL (ALL IMAGES CLICKABLE) -->
+  <div id="lightbox-modal" class="lightbox-overlay" onclick="closeOnBackdrop(event)">
+    <div class="lightbox-card">
+      <button type="button" class="lightbox-exit" onclick="closeLightbox()" aria-label="Close">&times;</button>
+      <img id="lightbox-img" src="" alt="" />
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="page-footer">
+    <button type="button" class="primary-btn" onclick="showClearForTakeoff()">🛫 Clear for Takeoff!</button>
+    <p id="takeoff-msg" class="takeoff-note"></p>
+    <p>&copy; 2026 <strong>Yuan Gotengco</strong> • Personal Portfolio</p>
+    <p class="footer-detail">Sakristan • Basketball & Online Games • Future Pilot</p>
+  </footer>
+
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      const hr = new Date().getHours();
+      const greet = document.getElementById("live-greeting");
+      if (hr < 12) greet.textContent = "🌅 Morning Flight • Yuan's Hub";
+      else if (hr < 18) greet.textContent = "🌤️ Afternoon Flight • Yuan's Hub";
+      else greet.textContent = "🌆 Evening Flight • Yuan's Hub";
+
+      refreshCountdown();
+      renderFamilySlide(0);
+      renderHobbySlide(0);
+      loadFlightQuestion();
+    });
+
+    function refreshCountdown() {
+      const target = new Date("2026-12-05T23:59:00").getTime();
+      const diff = Math.max(0, target - Date.now());
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff / 3600000) % 24);
+      const m = Math.floor((diff / 60000) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      const el = document.getElementById("deadline-timer");
+      if (el) el.textContent = `${d}d : ${h}h : ${m}m : ${s}s`;
+    }
+    setInterval(refreshCountdown, 1000);
+
+    function greetVisitor() {
+      const visitor = prompt("Hey there! I'm Yuan Gotengco. What's your name?");
+      if (visitor && visitor.trim()) {
+        alert("Welcome aboard, " + visitor.trim() + "! Thanks for checking out Yuan's portfolio.");
+      } else {
+        alert("Thanks for visiting Yuan Gotengco's portfolio!");
+      }
+    }
+
+    const yuanFacts = [
+      "Serves as a sakristan, building calm focus, reverence, and discipline.",
+      "Loves playing basketball with friends to stay active and build teamwork.",
+      "Enjoys online games for strategy, quick reflexes, and squad coordination.",
+      "Dreams of becoming a pilot and flying across the skies."
+    ];
+    let factPointer = 0;
+    function nextYuanFact() {
+      document.getElementById("yuan-fact-display").textContent = "✈️ " + yuanFacts[factPointer];
+      factPointer = (factPointer + 1) % yuanFacts.length;
+    }
+
+    function togglePageTheme() {
+      document.body.classList.toggle("dark-mode");
+    }
+
+    function setThemeAccent(primary, dark, rose) {
+      document.documentElement.style.setProperty("--primary", primary);
+      document.documentElement.style.setProperty("--primary-dark", dark);
+      if (rose) document.documentElement.style.setProperty("--rose", rose);
+    }
+
+    // Family 3-Slide Carousel
+    let famSlide = 0;
+    function renderFamilySlide(n) {
+      const slides = document.querySelectorAll("#family-slider .slide-unit");
+      const dots = document.querySelectorAll("#family-indicators .ind-dot");
+      if (!slides.length) return;
+      famSlide = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => { s.style.display = i === famSlide ? "block" : "none"; });
+      dots.forEach((d, i) => { d.classList.toggle("active", i === famSlide); });
+    }
+    function moveFamilySlide(delta) { renderFamilySlide(famSlide + delta); }
+    function setFamilySlide(idx) { renderFamilySlide(idx); }
+
+    // Hobbies 3-Slide Carousel
+    let hobSlide = 0;
+    function renderHobbySlide(n) {
+      const slides = document.querySelectorAll("#hobby-slider .slide-unit");
+      const dots = document.querySelectorAll("#hobby-indicators .ind-dot");
+      if (!slides.length) return;
+      hobSlide = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => { s.style.display = i === hobSlide ? "block" : "none"; });
+      dots.forEach((d, i) => { d.classList.toggle("active", i === hobSlide); });
+    }
+    function moveHobbySlide(delta) { renderHobbySlide(hobSlide + delta); }
+    function setHobbySlide(idx) { renderHobbySlide(idx); }
+
+    // Lightbox Modal
+    function openLightbox(src, caption) {
+      if (!src) return;
+      const modal = document.getElementById("lightbox-modal");
+      const img = document.getElementById("lightbox-img");
+      const cap = document.getElementById("lightbox-caption");
+      img.src = src;
+      img.alt = caption || "Zoomed Image";
+      cap.textContent = caption || "";
+      modal.classList.add("open");
+    }
+    function closeLightbox() {
+      document.getElementById("lightbox-modal").classList.remove("open");
+    }
+    function closeOnBackdrop(e) {
+      if (e.target.id === "lightbox-modal") closeLightbox();
+    }
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
+
+    // Pilot & Aviation Basics Quiz
+    const flightQuestions = [
+      {
+        q: "1. What is the cockpit of an aircraft?",
+        options: [
+          "The flight deck where pilots control the aircraft",
+          "The luggage compartment under the cabin",
+          "The airport ticket counter"
+        ],
+        answer: 0,
+        info: "The cockpit (or flight deck) houses flight controls, instruments, and navigation systems."
+      },
+      {
+        q: "2. Why do pilots use pre-flight checklists before takeoff?",
+        options: [
+          "To verify systems and safety step by step without missing anything",
+          "To pass time while waiting on the runway",
+          "Because aircraft never need checks"
+        ],
+        answer: 0,
+        info: "Checklists ensure safety, accuracy, and disciplined routines before every flight."
+      },
+      {
+        q: "3. What does ATC stand for in aviation?",
+        options: [
+          "Air Traffic Control",
+          "Aircraft Tire Center",
+          "Altitude Timing Chart"
+        ],
+        answer: 0,
+        info: "Air Traffic Control (ATC) helps guide aircraft safely during takeoff, flight, and landing."
+      },
+      {
+        q: "4. Which habit from basketball and online games supports a future pilot?",
+        options: [
+          "Staying calm, communicating clearly, and making quick decisions",
+          "Panicking when plans change",
+          "Ignoring teammates or instructions"
+        ],
+        answer: 0,
+        info: "Composure, clear communication, and situational awareness matter both in games and flying."
+      },
+      {
+        q: "5. Which flight control mainly controls pitch (nose up or down)?",
+        options: [
+          "The elevator",
+          "The cup holder",
+          "The cabin reading light"
+        ],
+        answer: 0,
+        info: "The elevator controls pitch (nose up or down), ailerons control roll, and the rudder controls yaw."
+      }
+    ];
+
+    let flightIdx = 0;
+    let flightScore = 0;
+    let flightLocked = false;
+
+    function loadFlightQuestion() {
+      const item = flightQuestions[flightIdx];
+      flightLocked = false;
+      document.getElementById("flight-score-pill").textContent = `Score: ${flightScore} / ${flightQuestions.length}`;
+      document.getElementById("flight-question").textContent = item.q;
+      document.getElementById("flight-feedback").textContent = "";
+      document.getElementById("flight-next-btn").textContent =
+        flightIdx === flightQuestions.length - 1 ? "Finish Quiz" : "Next Question";
+
+      const box = document.getElementById("flight-choices");
+      box.innerHTML = "";
+      item.options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "flight-opt-btn";
+        btn.textContent = opt;
+        btn.onclick = () => chooseFlightOption(i, btn);
+        box.appendChild(btn);
+      });
+    }
+
+    function chooseFlightOption(idx, clicked) {
+      if (flightLocked) return;
+      flightLocked = true;
+      const item = flightQuestions[flightIdx];
+      document.querySelectorAll("#flight-choices .flight-opt-btn").forEach((b, i) => {
+        b.disabled = true;
+        if (i === item.answer) b.classList.add("correct");
+      });
+
+      const fb = document.getElementById("flight-feedback");
+      if (idx === item.answer) {
+        flightScore++;
+        clicked.classList.add("correct");
+        fb.textContent = "✅ Correct! " + item.info;
+      } else {
+        clicked.classList.add("wrong");
+        fb.textContent = "❌ Not quite. " + item.info;
+      }
+      document.getElementById("flight-score-pill").textContent = `Score: ${flightScore} / ${flightQuestions.length}`;
+    }
+
+    function nextFlightQuestion() {
+      if (flightIdx < flightQuestions.length - 1) {
+        flightIdx++;
+        loadFlightQuestion();
+      } else {
+        document.getElementById("flight-question").textContent =
+          `Flight Quiz Complete! Final Score: ${flightScore} out of ${flightQuestions.length}.`;
+        document.getElementById("flight-choices").innerHTML = "";
+        document.getElementById("flight-feedback").textContent =
+          flightScore >= 4
+            ? "🛫 Smooth landing! Great focus and aviation awareness."
+            : "✈️ Good run! Click 'Restart Quiz' to fly again.";
+        document.getElementById("flight-next-btn").textContent = "Completed";
+      }
+    }
+
+    function restartFlightQuiz() {
+      flightIdx = 0;
+      flightScore = 0;
+      flightLocked = false;
+      loadFlightQuestion();
+    }
+
+    // Accordion & Guestbook
+    function toggleAccordion(btn) {
+      btn.nextElementSibling.classList.toggle("open");
+    }
+
+    function postGuestMessage(e) {
+      e.preventDefault();
+      const nameEl = document.getElementById("visitor-name");
+      const noteEl = document.getElementById("visitor-note");
+      const feed = document.getElementById("guest-feed");
+      const li = document.createElement("li");
+      li.innerHTML = `<strong>${sanitize(nameEl.value.trim())}:</strong> ${sanitize(noteEl.value.trim())}`;
+      feed.prepend(li);
+      nameEl.value = "";
+      noteEl.value = "";
+    }
+
+    function sanitize(str) {
+      return str.replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[ch]));
+    }
+
+    function showClearForTakeoff() {
+      document.getElementById("takeoff-msg").textContent =
+        "✈️ Cleared for takeoff, Yuan! Portfolio ready!";
+    }
+  </script>
+
+</body>
+</html>
